@@ -1,0 +1,23 @@
+# Build output and local IDE state
+/bin/
+/obj/
+/.vs/
+/.vscode/
+*.user
+*.suo
+*.exe
+*.dll
+*.pdb
+*.zip
+*.7z
+*.dmp
+Thumbs.db
+Desktop.ini
+
+# Keyboard profiles, diagnostics, legacy test runs
+*.b98
+*.log
+*.log.*
+/Backups/
+/Logs/
+/tests/*/

@@ -1,0 +1,39 @@
+name: 连接或功能异常
+description: 报告 B98 Studio 连接、改键、灯效或测试时遇到的问题。
+body:
+  - type: input
+    id: version
+    attributes:
+      label: B98 Studio 版本和 Windows 版本
+      placeholder: 例如 B98 Studio 1.10.1，Windows 11 x64
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: 连接方式
+      options:
+        - 2.4G 接收器
+        - USB 数据线
+        - 蓝牙
+        - 其他或不确定
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: 键盘型号、VID 和 PID（如已知）
+      placeholder: 例如 ilovbee B98 旋钮版，342D:E494
+  - type: textarea
+    id: steps
+    attributes:
+      label: 操作步骤和实际结果
+      description: 请写明所选层、功能、预期效果、实际表现，以及刷新后键盘和软件各自的状态。
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: 相关日志（可选）
+      description: 在「配置管理 → 查看日志」点击「复制日志」。只贴问题前后的几行，提交前去掉个人信息。请保留完整备份在本机。
+      render: text

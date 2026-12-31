@@ -1,0 +1,31 @@
+name: Windows build and tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build the x64 desktop app
+        shell: pwsh
+        run: |
+          .\build.ps1
+          $exe = Get-Item -LiteralPath '.\bin\B98 Studio.exe'
+          $version = $exe.VersionInfo.FileVersion
+          Write-Host "B98 Studio $version"
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and "v$version" -ne "$($env:GITHUB_REF_NAME).0") {
+            throw 'Tag and executable version do not match'
+          }
+      - name: Run offline device simulations
+        shell: pwsh
+        run: .\tests\test.ps1
