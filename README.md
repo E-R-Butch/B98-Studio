@@ -4,13 +4,13 @@
 
 An independent Windows x64 utility for the ilovbee B98 keyboard. Configure five keymap layers, the rotary encoder and RGB lighting, or test individual keys and rollover. The interface is in Simplified Chinese.
 
-[使用手册](docs/guide.md) · [版本记录](CHANGELOG.md) · [连接排查](#连接排查)
+**[下载 Windows x64 版](https://github.com/E-R-Butch/B98-Studio/releases/latest/download/B98-Studio-win-x64.exe)** · [所有版本](https://github.com/E-R-Butch/B98-Studio/releases) · [使用手册](docs/guide.md) · [连接排查](#连接排查) · [MIT 许可证](LICENSE)
 
 ![复古红白配色的 B98 键位编辑器，底部可切换 Win 键锁与无冲模式](docs/images/keymap.png)
 
 ## 快速开始
 
-1. 在 **Releases** 中下载 `B98-Studio-win-x64.exe`，双击运行。程序使用 Windows x64 和 .NET Framework 4.8，无需安装额外驱动。
+1. 从 [Releases](https://github.com/E-R-Butch/B98-Studio/releases/latest) 下载 `B98-Studio-win-x64.exe`，双击运行。程序使用 Windows x64 和 .NET Framework 4.8，无需安装额外驱动。
 2. 把键盘拨到 **G** 挡并接入 2.4G 接收器，或用 USB 数据线连接。按任意键唤醒，等右上角显示 **B98 已连接**。
 3. 首次编辑前，在 **配置管理 → 导出当前配置** 保存一份 `.b98` 备份。
 4. 选择要编辑的层和键帽，指定新功能，在 **配置管理** 查看差异，再点 **写入键盘**。
@@ -44,7 +44,7 @@ An independent Windows x64 utility for the ilovbee B98 keyboard. Configure five 
 
 - **一直未连接**　先唤醒键盘，确认接收器或数据线已插好。关闭其他占用配置接口的键盘软件和网页，再点右上角刷新。
 - **写入后状态不一致**　刷新读取实际设置，再到 **配置管理 → 查看日志**，查看对应时间的命令、异常应答和回读结果。断开连接后也能查看日志。
-- **反馈问题**　在 Issues 中填写版本、连接方式和复现步骤，附上故障前后的几行日志。日志保存在 `%LOCALAPPDATA%\B98 Studio\Logs`，自动备份保存在同级的 `Backups` 目录。日志只记录运行和通信事件，不保存打字内容。
+- **反馈问题**　在[问题反馈表](https://github.com/E-R-Butch/B98-Studio/issues/new?template=bug-report.yml)中填写版本、连接方式和复现步骤，附上故障前后的几行日志。日志保存在 `%LOCALAPPDATA%\B98 Studio\Logs`，自动备份保存在同级的 `Backups` 目录。日志只记录运行和通信事件，不保存打字内容。
 
 ## 从源码构建
 
@@ -56,3 +56,7 @@ An independent Windows x64 utility for the ilovbee B98 keyboard. Configure five 
 ```
 
 生成的程序位于 `bin\B98 Studio.exe`。测试使用模拟设备和合成配置，可在未连接键盘时运行。协议、快捷键、灯效和硬件资料见[参考来源](docs/guide.md#参考)。
+
+## 版本与许可
+
+项目采用 [MIT 许可证](LICENSE)。历次更新见[版本记录](CHANGELOG.md)。
